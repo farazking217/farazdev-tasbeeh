@@ -6,10 +6,10 @@
   <title>Tasbeeh Counter — By Faraz Dev</title>
   <style>
     :root {
-      --bg-base: #070a09;
-      --bg-elevated: #111614;
+      --bg-base: #060908;
+      --bg-elevated: #101513;
       --bg-card: rgba(255, 255, 255, 0.045);
-      --border: rgba(212, 175, 55, 0.22);
+      --border: rgba(212, 175, 55, 0.24);
       --border-soft: rgba(255, 255, 255, 0.08);
       --gold: #d4af37;
       --gold-light: #f6dc84;
@@ -25,7 +25,7 @@
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
-      --ring-size: min(74vw, 290px);
+      --ring-size: min(70vw, 272px);
     }
 
     body[data-theme="emerald"] {
@@ -35,7 +35,7 @@
       --gold-dark: #167a55;
       --gold-glow: rgba(47, 196, 140, 0.32);
       --accent-soft: rgba(47, 196, 140, 0.14);
-      --border: rgba(47, 196, 140, 0.25);
+      --border: rgba(47, 196, 140, 0.26);
     }
 
     body[data-theme="rose"] {
@@ -45,7 +45,7 @@
       --gold-dark: #9e5f56;
       --gold-glow: rgba(224, 159, 150, 0.32);
       --accent-soft: rgba(224, 159, 150, 0.14);
-      --border: rgba(224, 159, 150, 0.25);
+      --border: rgba(224, 159, 150, 0.26);
     }
 
     * {
@@ -79,15 +79,162 @@
       background-size: 100% 100%, 100% 100%, 24px 24px;
     }
 
+    /* ============ VIP SPLASH SCREEN (SOLID OPAQUE, 2.8s) ============ */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: #050706;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.18) 0%, rgba(10, 12, 10, 0.99) 46%, #040605 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 28px 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-bismillah {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      direction: rtl;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      opacity: 0;
+      animation: splashFadeUp 0.8s ease 0.15s forwards;
+      text-shadow: 0 2px 16px rgba(212, 175, 55, 0.35);
+    }
+
+    .splash-ring-wrap {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      display: grid;
+      place-items: center;
+      margin: 6px 0;
+    }
+
+    .splash-outer-halo {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      animation: splashHalo 2.2s ease-in-out infinite;
+    }
+
+    @keyframes splashHalo {
+      0%, 100% { transform: scale(0.96); opacity: 0.45; }
+      50% { transform: scale(1.06); opacity: 0.95; }
+    }
+
+    .splash-beads {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: splashSpin 8s linear infinite;
+      filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.55));
+    }
+
+    @keyframes splashSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .splash-glow-core {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(246, 220, 132, 0.5);
+      background: radial-gradient(circle at 35% 30%, rgba(246, 220, 132, 0.26), #0c0f0d 76%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.4);
+      animation: splashPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .splash-title {
+      font-size: 2.15rem;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-align: center;
+      background: linear-gradient(120deg, #fff5c8, #e6c24c, #b58918, #f7df8d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      animation: splashFadeUp 0.75s ease 0.25s forwards;
+    }
+
+    .splash-divider {
+      width: 110px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      opacity: 0;
+      animation: splashFadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .splash-sub {
+      margin-top: -8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: rgba(246, 220, 132, 0.82);
+      opacity: 0;
+      animation: splashFadeUp 0.85s ease 0.45s forwards;
+    }
+
+    .splash-bar-track {
+      width: 140px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .splash-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      animation: splashLoad 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashLoad {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    @keyframes splashFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ MAIN APP ============ */
     .app {
       width: 100%;
       max-width: 460px;
       margin: 0 auto;
-      padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      padding: max(12px, env(safe-area-inset-top)) 15px max(14px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* Header */
@@ -95,17 +242,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .brand-title {
-      font-size: 1.28rem;
+      font-size: 1.24rem;
       font-weight: 800;
       letter-spacing: 0.3px;
       background: linear-gradient(120deg, var(--gold-light), var(--gold), var(--gold-dark));
@@ -116,7 +263,7 @@
     }
 
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -126,13 +273,13 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       border: 1px solid var(--border-soft);
       background: var(--bg-card);
       color: var(--text-main);
@@ -142,10 +289,7 @@
       transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .icon-btn:active {
-      transform: scale(0.92);
-    }
-
+    .icon-btn:active { transform: scale(0.92); }
     .icon-btn.active {
       border-color: var(--gold);
       background: var(--accent-soft);
@@ -157,28 +301,24 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025));
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 13px 14px;
+      padding: 11px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 5px;
-      position: relative;
-      overflow: hidden;
+      gap: 3px;
       cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.12s ease;
+      transition: transform 0.12s ease;
     }
 
-    .zikr-card:active {
-      transform: scale(0.985);
-    }
+    .zikr-card:active { transform: scale(0.985); }
 
     .zikr-card-top {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--gold-light);
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -186,32 +326,31 @@
     }
 
     .zikr-change-pill {
-      padding: 3px 9px;
+      padding: 2px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--accent-soft);
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: var(--gold-light);
     }
 
     .zikr-arabic {
-      font-size: 1.55rem;
-      line-height: 1.5;
+      font-size: 1.5rem;
+      line-height: 1.48;
       color: var(--text-main);
       font-weight: 700;
       direction: rtl;
-      margin-top: 2px;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
     }
 
     .zikr-translit {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--gold-light);
     }
 
     .zikr-meaning {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       line-height: 1.25;
     }
@@ -220,14 +359,14 @@
     .stats-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
     .stat-box {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-sm);
-      padding: 9px 6px;
+      padding: 8px 5px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -235,22 +374,60 @@
     }
 
     .stat-label {
-      font-size: 0.63rem;
+      font-size: 0.6rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       font-weight: 600;
     }
 
     .stat-value {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
     }
 
-    .stat-box.highlight .stat-value {
-      color: var(--gold-light);
+    .stat-box.highlight .stat-value { color: var(--gold-light); }
+
+    /* Daily Goal Bar */
+    .goal-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .goal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .goal-top strong { color: var(--gold-light); }
+
+    .goal-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .goal-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+      transition: width 0.25s ease;
     }
 
     /* Target Bar */
@@ -266,7 +443,7 @@
     }
 
     .target-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -286,9 +463,9 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -307,9 +484,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      min-height: calc(var(--ring-size) + 12px);
-      padding: 4px 0;
+      min-height: calc(var(--ring-size) + 8px);
+      padding: 2px 0;
     }
 
     .tap-wrapper {
@@ -359,15 +535,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
       position: relative;
       overflow: hidden;
       transition: transform 0.09s ease, box-shadow 0.15s ease;
     }
 
-        .tap-btn:active,
-    .tap-btn.pressed {
+    .tap-btn:active {
       transform: scale(0.955);
       box-shadow:
         0 0 54px var(--gold-glow),
@@ -375,9 +550,7 @@
         inset 0 -6px 20px rgba(0, 0, 0, 0.7);
     }
 
-    .tap-btn.celebrate {
-      animation: pulseComplete 0.55s ease;
-    }
+    .tap-btn.celebrate { animation: pulseComplete 0.55s ease; }
 
     @keyframes pulseComplete {
       0% { transform: scale(1); }
@@ -395,14 +568,11 @@
     }
 
     @keyframes rippleOut {
-      to {
-        transform: scale(3.2);
-        opacity: 0;
-      }
+      to { transform: scale(3.2); opacity: 0; }
     }
 
     .tap-count {
-      font-size: clamp(3.1rem, 13vw, 4.1rem);
+      font-size: clamp(3rem, 12.5vw, 3.9rem);
       font-weight: 900;
       line-height: 1;
       color: var(--gold-light);
@@ -411,26 +581,25 @@
     }
 
     .tap-target-sub {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .tap-hint {
-      margin-top: 6px;
-      font-size: 0.72rem;
+      margin-top: 5px;
+      font-size: 0.7rem;
       letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 800;
-      opacity: 0.92;
     }
 
     /* Quick Toggles Row */
     .quick-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.25fr;
       gap: 8px;
     }
 
@@ -439,20 +608,18 @@
       background: var(--bg-card);
       color: var(--text-muted);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.8rem;
+      padding: 10px 10px;
+      font-size: 0.78rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
       transition: all 0.16s ease;
     }
 
-    .toggle-btn:active {
-      transform: scale(0.96);
-    }
+    .toggle-btn:active { transform: scale(0.96); }
 
     .toggle-btn.on {
       border-color: var(--border);
@@ -465,6 +632,7 @@
       height: 7px;
       border-radius: 50%;
       background: var(--text-dim);
+      flex-shrink: 0;
     }
 
     .toggle-btn.on .dot {
@@ -484,21 +652,18 @@
       background: var(--bg-elevated);
       color: var(--text-main);
       border-radius: var(--radius-md);
-      padding: 12px 8px;
-      font-size: 0.78rem;
+      padding: 11px 8px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+      gap: 4px;
+      transition: transform 0.12s ease;
     }
 
-    .action-btn:active {
-      transform: scale(0.95);
-    }
-
+    .action-btn:active { transform: scale(0.95); }
     .action-btn.danger {
       border-color: rgba(224, 93, 93, 0.28);
       background: var(--danger-soft);
@@ -515,13 +680,13 @@
       color: #141106;
       padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
-      z-index: 100;
+      z-index: 250;
       white-space: nowrap;
     }
 
@@ -534,31 +699,30 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 80;
+      z-index: 120;
     }
 
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .sheet {
       width: 100%;
       max-width: 460px;
-      max-height: 82dvh;
-      background: #101412;
+      max-height: 84dvh;
+      background: #0f1412;
       border: 1px solid var(--border);
       border-bottom: none;
       border-radius: 24px 24px 0 0;
-      padding: 16px 16px max(22px, env(safe-area-inset-bottom));
+      padding: 14px 16px max(22px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 12px;
+      overflow-y: auto;
       animation: slideUp 0.22s ease;
     }
 
@@ -573,6 +737,7 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
       margin: 0 auto 2px;
+      flex-shrink: 0;
     }
 
     .sheet-header {
@@ -603,7 +768,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-right: 2px;
     }
 
     .zikr-item {
@@ -663,6 +827,99 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Menu / Settings Tiles */
+    .menu-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .pill-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .pill-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .choice-btn {
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .choice-btn.active {
+      border-color: var(--gold);
+      background: var(--accent-soft);
+      color: var(--gold-light);
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .info-card strong { color: var(--gold-light); }
+    .info-card ul {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-row-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .badge-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .badge-pill.on {
+      background: rgba(79, 209, 139, 0.16);
+      color: var(--success);
+    }
+
     .form-group {
       display: flex;
       flex-direction: column;
@@ -690,9 +947,7 @@
       -webkit-user-select: text;
     }
 
-    .form-input:focus {
-      border-color: var(--gold);
-    }
+    .form-input:focus { border-color: var(--gold); }
 
     .primary-btn {
       width: 100%;
@@ -701,7 +956,7 @@
       border-radius: var(--radius-md);
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: #141106;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -713,7 +968,7 @@
       border-radius: var(--radius-md);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -750,7 +1005,7 @@
       cursor: pointer;
     }
 
-        .swatch.active {
+    .swatch.active {
       border-color: var(--gold);
       background: var(--accent-soft);
     }
@@ -763,7 +1018,50 @@
   </style>
 </head>
 <body data-theme="gold">
-  <div class="toast" id="toast">Round Complete! MashaAllah ✨</div>
+  <!-- VIP App Opening Splash Screen (2.8 sec, solid opaque) -->
+  <div class="splash-screen" id="splashScreen" aria-hidden="true">
+    <div class="splash-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="splash-ring-wrap">
+      <div class="splash-outer-halo"></div>
+      <svg class="splash-beads" viewBox="0 0 160 160">
+        <defs>
+          <radialGradient id="beadGrad" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#fff4bf"/>
+            <stop offset="55%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#8b6508"/>
+          </radialGradient>
+        </defs>
+        <circle cx="80" cy="80" r="64" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1.5"/>
+        <circle cx="80" cy="16" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="104.5" cy="20.9" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="125.3" cy="34.7" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="139.1" cy="55.5" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="144" cy="80" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="139.1" cy="104.5" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="125.3" cy="125.3" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="104.5" cy="139.1" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="80" cy="144" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="55.5" cy="139.1" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="34.7" cy="125.3" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="20.9" cy="104.5" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="16" cy="80" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="20.9" cy="55.5" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="34.7" cy="34.7" r="6.2" fill="url(#beadGrad)"/>
+        <circle cx="55.5" cy="20.9" r="6.2" fill="url(#beadGrad)"/>
+      </svg>
+      <div class="splash-glow-core">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="#f6dc84" aria-hidden="true">
+          <path d="M14.5 2.5a8.8 8.8 0 1 0 7 14.1 7.2 7.2 0 1 1-7-14.1z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="splash-title">Tasbeeh Counter</div>
+    <div class="splash-divider"></div>
+    <div class="splash-sub">Powered by Faraz Dev</div>
+    <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
+  </div>
+
+  <div class="toast" id="toast">Round Complete! MashaAllah</div>
 
   <main class="app">
     <!-- Header -->
@@ -774,13 +1072,13 @@
       </div>
       <div class="header-actions">
         <button class="icon-btn" id="btnStats" aria-label="History and Stats" title="Stats">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>
           </svg>
         </button>
-        <button class="icon-btn" id="btnTheme" aria-label="Theme" title="Theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        <button class="icon-btn" id="btnMenu" aria-label="Menu and Settings" title="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
         </button>
       </div>
@@ -800,7 +1098,7 @@
     <!-- Stats Cards -->
     <section class="stats-row">
       <div class="stat-box highlight">
-        <span class="stat-label">Total Count</span>
+        <span class="stat-label">Total</span>
         <span class="stat-value" id="statTotal">0</span>
       </div>
       <div class="stat-box">
@@ -814,6 +1112,17 @@
       <div class="stat-box">
         <span class="stat-label">Today</span>
         <span class="stat-value" id="statToday">0</span>
+      </div>
+    </section>
+
+    <!-- Daily Goal Progress Bar -->
+    <section class="goal-wrap" id="goalWrap" title="Tap to change daily goal">
+      <div class="goal-top">
+        <span>Daily Goal</span>
+        <strong id="goalLabel">0 / 500</strong>
+      </div>
+      <div class="goal-track">
+        <div class="goal-fill" id="goalFill"></div>
       </div>
     </section>
 
@@ -850,7 +1159,7 @@
       </div>
     </section>
 
-    <!-- Vibration & Sound Toggles -->
+    <!-- Vibration & Sound Picker Toggles -->
     <section class="quick-row">
       <button class="toggle-btn on" id="btnVib" type="button">
         <span class="dot"></span>
@@ -858,7 +1167,7 @@
       </button>
       <button class="toggle-btn on" id="btnSound" type="button">
         <span class="dot"></span>
-        <span>Sound: <span id="soundState">ON</span></span>
+        <span>Sound: <span id="soundLabel">Click</span> ▾</span>
       </button>
     </section>
 
@@ -869,6 +1178,66 @@
       <button class="action-btn danger" id="btnResetAll" type="button">✕ Reset All</button>
     </section>
   </main>
+
+  <!-- Sound Picker Sheet -->
+  <div class="modal-overlay" id="soundModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Tap Sound</div>
+        <button class="close-btn" data-close="soundModal">&times;</button>
+      </div>
+      <div class="pill-grid-2" id="soundGrid">
+        <button class="choice-btn" data-sound="click"><span>Soft Click</span><span style="font-size:0.65rem;color:var(--text-muted);">Light tap tick</span></button>
+        <button class="choice-btn" data-sound="bell"><span>Bell Chime</span><span style="font-size:0.65rem;color:var(--text-muted);">Warm soft bell</span></button>
+        <button class="choice-btn" data-sound="drop"><span>Water Drop</span><span style="font-size:0.65rem;color:var(--text-muted);">Smooth droplet</span></button>
+        <button class="choice-btn" data-sound="off"><span>OFF (Silent)</span><span style="font-size:0.65rem;color:var(--text-muted);">No tap sound</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP Menu / Settings / Guide / Disclaimer Sheet -->
+  <div class="modal-overlay" id="menuModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Menu &amp; Settings</div>
+        <button class="close-btn" data-close="menuModal">&times;</button>
+      </div>
+
+      <div class="menu-section-label">Theme</div>
+      <div class="theme-swatches">
+        <button class="swatch" data-pick-theme="gold"><span class="swatch-dot" style="background:#d4af37;"></span>Gold</button>
+        <button class="swatch" data-pick-theme="emerald"><span class="swatch-dot" style="background:#2fc48c;"></span>Emerald</button>
+        <button class="swatch" data-pick-theme="rose"><span class="swatch-dot" style="background:#e09f96;"></span>Rose</button>
+      </div>
+
+      <div class="menu-section-label">Daily Goal</div>
+      <div class="pill-grid-4">
+        <button class="choice-btn" data-goal="100">100</button>
+        <button class="choice-btn" data-goal="300">300</button>
+        <button class="choice-btn" data-goal="500">500</button>
+        <button class="choice-btn" data-goal="1000">1000</button>
+      </div>
+
+      <button class="menu-row-btn" id="btnWakeLock" type="button">
+        <span>Keep Screen Awake</span>
+        <span class="badge-pill" id="wakeBadge">OFF</span>
+      </button>
+
+      <div class="menu-section-label">Zikr Etiquette (Adab) &amp; Disclaimer</div>
+      <div class="info-card">
+        <strong>Adab-e-Zikr:</strong>
+        <ul>
+          <li>Zikr dil ki hazri, khushoo aur itminan se karein — sirf ginti badhane ke liye jaldi na karein.</li>
+          <li>Farz namaz ke baad masnoon Tasbeeh-e-Fatimi: <strong>33× SubhanAllah</strong>, <strong>33× Alhamdulillah</strong>, <strong>34× Allahu Akbar</strong>.</li>
+          <li>Ungliyon par tasbeeh ginna bhi afzal aur Sunnah tareeqa hai.</li>
+        </ul>
+        <p style="margin-top:4px;"><strong>Disclaimer:</strong> Ye app sirf ek offline digital counting tool hai. Kisi bhi shar'i masle, fazilat ya hukm ki tasdeeq ke liye qareebi mustanad alim-e-deen se ruju karein.</p>
+        <p style="color:var(--gold-light);font-weight:700;margin-top:2px;">Tasbeeh Counter v1.0 • Powered by Faraz Dev</p>
+      </div>
+    </div>
+  </div>
 
   <!-- Zikr Picker Sheet -->
   <div class="modal-overlay" id="zikrModal">
@@ -953,28 +1322,6 @@
     </div>
   </div>
 
-  <!-- Theme Sheet -->
-  <div class="modal-overlay" id="themeModal">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <div class="sheet-title">App Theme</div>
-        <button class="close-btn" data-close="themeModal">&times;</button>
-      </div>
-      <div class="theme-swatches">
-        <button class="swatch" data-pick-theme="gold">
-          <span class="swatch-dot" style="background: #d4af37;"></span> Gold
-        </button>
-        <button class="swatch" data-pick-theme="emerald">
-          <span class="swatch-dot" style="background: #2fc48c;"></span> Emerald
-        </button>
-        <button class="swatch" data-pick-theme="rose">
-          <span class="swatch-dot" style="background: #e09f96;"></span> Rose
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- Confirm Reset Sheet -->
   <div class="modal-overlay" id="confirmModal">
     <div class="sheet">
@@ -993,6 +1340,13 @@
     (function () {
       const STORAGE_KEY = "farazdev_tasbeeh_vip_v2";
       const CIRCUMFERENCE = 2 * Math.PI * 118;
+      const MILESTONES = [33, 100, 500, 1000, 5000];
+      const SOUND_NAMES = {
+        click: "Click",
+        bell: "Bell",
+        drop: "Drop",
+        off: "OFF"
+      };
 
       const DEFAULT_ZIKRS = [
         { id: "subhanallah", arabic: "سُبْحَانَ اللَّهِ", name: "SubhanAllah", meaning: "Glory be to Allah", defaultTarget: 33 },
@@ -1022,7 +1376,10 @@
         activeId: "subhanallah",
         vib: true,
         sound: true,
+        soundType: "click",
         theme: "gold",
+        dailyGoal: 500,
+        keepAwake: false,
         todayDate: todayStr(),
         todayCount: 0,
         lastActiveDate: "",
@@ -1035,6 +1392,7 @@
       let audioCtx = null;
       let toastTimer = null;
       let pendingConfirm = null;
+      let wakeLockObj = null;
 
       function loadState() {
         try {
@@ -1042,6 +1400,9 @@
           if (!raw) return JSON.parse(JSON.stringify(defaultState));
           const parsed = JSON.parse(raw);
           const merged = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+          if (!parsed.soundType) {
+            merged.soundType = parsed.sound === false ? "off" : "click";
+          }
           if (merged.todayDate !== todayStr()) {
             merged.todayDate = todayStr();
             merged.todayCount = 0;
@@ -1069,61 +1430,114 @@
       function getProgress(id) {
         const z = getZikr(id);
         if (!state.progress[id]) {
-          state.progress[id] = {
-            total: 0,
-            round: 0,
-            cycle: 0,
-            target: z.defaultTarget || 33
-          };
+          state.progress[id] = { total: 0, round: 0, cycle: 0, target: z.defaultTarget || 33 };
         }
         return state.progress[id];
       }
 
-      // Offline soft sound using Web Audio API
-      function playClick(isComplete) {
-        if (!state.sound) return;
-        try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === "suspended") audioCtx.resume();
+      // Lightweight offline Web Audio API sound engine
+      function getAudioCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
 
-          const now = audioCtx.currentTime;
+      function playSound(isComplete, overrideType) {
+        const type = overrideType || state.soundType || "click";
+        if (type === "off") return;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
           if (isComplete) {
             [523.25, 659.25, 783.99].forEach((freq, i) => {
-              const osc = audioCtx.createOscillator();
-              const gain = audioCtx.createGain();
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
               osc.type = "sine";
-              osc.frequency.setValueAtTime(freq, now + i * 0.08);
-              gain.gain.setValueAtTime(0.08, now + i * 0.08);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+              osc.frequency.setValueAtTime(freq, now + i * 0.085);
+              gain.gain.setValueAtTime(0.085, now + i * 0.085);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.28);
               osc.connect(gain);
-              gain.connect(audioCtx.destination);
-              osc.start(now + i * 0.08);
-              osc.stop(now + i * 0.08 + 0.27);
+              gain.connect(ctx.destination);
+              osc.start(now + i * 0.085);
+              osc.stop(now + i * 0.085 + 0.3);
             });
-          } else {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+            return;
+          }
+
+          if (type === "click") {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
             osc.type = "triangle";
-            osc.frequency.setValueAtTime(620, now);
-            osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
-            gain.gain.setValueAtTime(0.06, now);
+            osc.frequency.setValueAtTime(640, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.042);
+            gain.gain.setValueAtTime(0.075, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
             osc.connect(gain);
-            gain.connect(audioCtx.destination);
+            gain.connect(ctx.destination);
             osc.start(now);
             osc.stop(now + 0.055);
+          } else if (type === "bell") {
+            const osc = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc2.type = "sine";
+            osc.frequency.setValueAtTime(880, now);
+            osc2.frequency.setValueAtTime(1760, now);
+            gain.gain.setValueAtTime(0.065, now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
+            osc.connect(gain);
+            osc2.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc2.start(now);
+            osc.stop(now + 0.36);
+            osc2.stop(now + 0.36);
+          } else if (type === "drop") {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(980, now + 0.095);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.13);
           }
         } catch (e) {}
       }
 
+      // Screen Wake Lock (safe in Android WebView)
+      async function syncWakeLock() {
+        try {
+          if (state.keepAwake && "wakeLock" in navigator) {
+            if (!wakeLockObj) {
+              wakeLockObj = await navigator.wakeLock.request("screen");
+              wakeLockObj.addEventListener("release", () => { wakeLockObj = null; });
+            }
+          } else if (wakeLockObj) {
+            await wakeLockObj.release();
+            wakeLockObj = null;
+          }
+        } catch (e) {
+          wakeLockObj = null;
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && state.keepAwake) syncWakeLock();
+      });
+
       function vibrate(pattern) {
         if (!state.vib) return;
         try {
-          if (navigator && typeof navigator.vibrate === "function") {
-            navigator.vibrate(pattern);
-          }
+          if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(pattern);
         } catch (e) {}
       }
 
@@ -1132,7 +1546,7 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
       }
 
       function rippleEffect(btn, e) {
@@ -1150,7 +1564,6 @@
         setTimeout(() => circle.remove(), 580);
       }
 
-      // Render UI
       const ringEl = document.getElementById("progressRing");
       ringEl.style.strokeDasharray = CIRCUMFERENCE;
 
@@ -1170,6 +1583,11 @@
         document.getElementById("statRound").textContent = p.round.toLocaleString();
         document.getElementById("statCycle").textContent = p.cycle.toLocaleString();
         document.getElementById("statToday").textContent = state.todayCount.toLocaleString();
+
+        const goal = Math.max(1, state.dailyGoal || 500);
+        const goalPct = Math.min(100, (state.todayCount / goal) * 100);
+        document.getElementById("goalLabel").textContent = state.todayCount.toLocaleString() + " / " + goal.toLocaleString();
+        document.getElementById("goalFill").style.width = goalPct + "%";
 
         document.getElementById("tapCount").textContent = p.round;
         document.getElementById("tapTarget").textContent = p.target;
@@ -1192,16 +1610,29 @@
         vibBtn.classList.toggle("on", !!state.vib);
         document.getElementById("vibState").textContent = state.vib ? "ON" : "OFF";
 
+        const st = state.soundType || "click";
         const soundBtn = document.getElementById("btnSound");
-        soundBtn.classList.toggle("on", !!state.sound);
-        document.getElementById("soundState").textContent = state.sound ? "ON" : "OFF";
+        soundBtn.classList.toggle("on", st !== "off");
+        document.getElementById("soundLabel").textContent = SOUND_NAMES[st] || "Click";
+
+        document.querySelectorAll("[data-sound]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-sound") === st);
+        });
+
+        document.querySelectorAll("[data-goal]").forEach(btn => {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-goal")) === goal);
+        });
+
+        const wakeBadge = document.getElementById("wakeBadge");
+        wakeBadge.textContent = state.keepAwake ? "ON" : "OFF";
+        wakeBadge.classList.toggle("on", !!state.keepAwake);
 
         document.querySelectorAll("[data-pick-theme]").forEach(sw => {
           sw.classList.toggle("active", sw.getAttribute("data-pick-theme") === state.theme);
         });
       }
 
-      // Main TAP handler
+      // Main TAP Handler
       const tapBtn = document.getElementById("tapBtn");
       tapBtn.addEventListener("click", (e) => {
         if (state.todayDate !== todayStr()) {
@@ -1225,14 +1656,18 @@
           p.round = 0;
           p.cycle += 1;
           vibrate([45, 55, 80]);
-          playClick(true);
+          playSound(true);
           tapBtn.classList.remove("celebrate");
           void tapBtn.offsetWidth;
           tapBtn.classList.add("celebrate");
           showToast("Round " + p.cycle + " Complete! MashaAllah");
+        } else if (MILESTONES.includes(p.total)) {
+          vibrate([35, 35, 50]);
+          playSound(true);
+          showToast("Milestone: " + p.total.toLocaleString() + " Total! MashaAllah");
         } else {
           vibrate(26);
-          playClick(false);
+          playSound(false);
         }
 
         saveState();
@@ -1274,7 +1709,7 @@
         showToast("Target set to " + val);
       });
 
-      // Toggles
+      // Vibration Toggle
       document.getElementById("btnVib").addEventListener("click", () => {
         state.vib = !state.vib;
         saveState();
@@ -1282,12 +1717,42 @@
         if (state.vib) vibrate(30);
       });
 
-      document.getElementById("btnSound").addEventListener("click", () => {
-        state.sound = !state.sound;
+      // Sound Picker
+      document.getElementById("btnSound").addEventListener("click", () => openModal("soundModal"));
+      document.querySelectorAll("[data-sound]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = btn.getAttribute("data-sound");
+          state.soundType = picked;
+          state.sound = picked !== "off";
+          saveState();
+          render();
+          if (picked !== "off") playSound(false, picked);
+          showToast(picked === "off" ? "Sound OFF" : "Sound: " + SOUND_NAMES[picked]);
+        });
+      });
+
+      // Daily Goal Picker
+      document.getElementById("goalWrap").addEventListener("click", () => openModal("menuModal"));
+      document.querySelectorAll("[data-goal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.dailyGoal = Number(btn.getAttribute("data-goal")) || 500;
+          saveState();
+          render();
+          showToast("Daily Goal: " + state.dailyGoal);
+        });
+      });
+
+      // Keep Screen Awake Toggle
+      document.getElementById("btnWakeLock").addEventListener("click", () => {
+        state.keepAwake = !state.keepAwake;
         saveState();
         render();
-        if (state.sound) playClick(false);
+        syncWakeLock();
+        showToast(state.keepAwake ? "Screen Awake ON" : "Screen Awake OFF");
       });
+
+      // Menu
+      document.getElementById("btnMenu").addEventListener("click", () => openModal("menuModal"));
 
       // Undo (-1)
       document.getElementById("btnUndo").addEventListener("click", () => {
@@ -1342,13 +1807,8 @@
       });
 
       // Modals
-      function openModal(id) {
-        document.getElementById(id).classList.add("open");
-      }
-
-      function closeModal(id) {
-        document.getElementById(id).classList.remove("open");
-      }
+      function openModal(id) { document.getElementById(id).classList.add("open"); }
+      function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
       document.querySelectorAll("[data-close]").forEach(btn => {
         btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
@@ -1483,17 +1943,25 @@
         openModal("statsModal");
       });
 
-      // Theme Modal
-      document.getElementById("btnTheme").addEventListener("click", () => openModal("themeModal"));
+      // Theme Picker
       document.querySelectorAll("[data-pick-theme]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.theme = btn.getAttribute("data-pick-theme");
           saveState();
           render();
-          closeModal("themeModal");
         });
       });
 
+      // VIP Splash Screen Auto-Hide (2.8 seconds)
+      const splashEl = document.getElementById("splashScreen");
+      if (splashEl) {
+        setTimeout(() => {
+          splashEl.classList.add("hide");
+          setTimeout(() => splashEl.remove(), 700);
+        }, 2800);
+      }
+
+      if (state.keepAwake) syncWakeLock();
       render();
     })();
   </script>
