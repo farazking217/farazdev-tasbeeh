@@ -6,7 +6,7 @@
   <title>Tasbeeh Counter — By Faraz Dev</title>
   <style>
     :root {
-      --bg-base: #060908;
+      --bg-base: #050706;
       --bg-elevated: #101513;
       --bg-card: rgba(255, 255, 255, 0.045);
       --border: rgba(212, 175, 55, 0.24);
@@ -22,6 +22,7 @@
       --danger: #e05d5d;
       --danger-soft: rgba(224, 93, 93, 0.15);
       --success: #4fd18b;
+      --wa: #25d366;
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -107,7 +108,6 @@
       color: var(--gold-light);
       direction: rtl;
       font-weight: 700;
-      letter-spacing: 0.4px;
       opacity: 0;
       animation: splashFadeUp 0.8s ease 0.15s forwards;
       text-shadow: 0 2px 16px rgba(212, 175, 55, 0.35);
@@ -167,9 +167,9 @@
     }
 
     .splash-title {
-      font-size: 2.15rem;
+      font-size: 2.05rem;
       font-weight: 900;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       text-align: center;
       background: linear-gradient(120deg, #fff5c8, #e6c24c, #b58918, #f7df8d);
       -webkit-background-clip: text;
@@ -318,12 +318,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       font-size: 0.66rem;
       color: var(--gold-light);
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       font-weight: 700;
     }
+
+    .zikr-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fatimi-chip {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(79, 209, 139, 0.16);
+      border: 1px solid rgba(79, 209, 139, 0.35);
+      color: var(--success);
+      font-size: 0.6rem;
+      font-weight: 800;
+      display: none;
+    }
+
+    .fatimi-chip.show { display: inline-block; }
 
     .zikr-change-pill {
       padding: 2px 9px;
@@ -688,6 +708,9 @@
       transition: all 0.25s ease;
       z-index: 250;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -699,7 +722,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.74);
+      background: rgba(0, 0, 0, 0.76);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
@@ -713,7 +736,7 @@
     .sheet {
       width: 100%;
       max-width: 460px;
-      max-height: 84dvh;
+      max-height: 85dvh;
       background: #0f1412;
       border: 1px solid var(--border);
       border-bottom: none;
@@ -721,7 +744,7 @@
       padding: 14px 16px max(22px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       overflow-y: auto;
       animation: slideUp 0.22s ease;
     }
@@ -879,7 +902,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       line-height: 1.48;
       color: var(--text-muted);
     }
@@ -897,13 +920,24 @@
       background: var(--bg-card);
       color: var(--text-main);
       border-radius: var(--radius-md);
-      padding: 12px 13px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.84rem;
+      gap: 8px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .menu-row-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: block;
+      margin-top: 2px;
     }
 
     .badge-pill {
@@ -913,11 +947,34 @@
       font-weight: 800;
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .badge-pill.on {
       background: rgba(79, 209, 139, 0.16);
       color: var(--success);
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .contact-btn.wa {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.35);
+      color: #6df09c;
     }
 
     .form-group {
@@ -1015,6 +1072,29 @@
       height: 12px;
       border-radius: 50%;
     }
+
+    .about-box {
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.1), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: center;
+    }
+
+    .about-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .about-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body data-theme="gold">
@@ -1088,7 +1168,10 @@
     <section class="zikr-card" id="zikrCard" role="button" tabindex="0">
       <div class="zikr-card-top">
         <span id="zikrIndexLabel">Zikr 1 / 10</span>
-        <span class="zikr-change-pill">Change Zikr ▾</span>
+        <div class="zikr-badges">
+          <span class="fatimi-chip" id="fatimiChip">33-33-34</span>
+          <span class="zikr-change-pill">Change Zikr ▾</span>
+        </div>
       </div>
       <div class="zikr-arabic" id="zikrArabic">سُبْحَانَ اللَّهِ</div>
       <div class="zikr-translit" id="zikrTranslit">SubhanAllah</div>
@@ -1187,7 +1270,7 @@
         <div class="sheet-title">Tap Sound</div>
         <button class="close-btn" data-close="soundModal">&times;</button>
       </div>
-      <div class="pill-grid-2" id="soundGrid">
+      <div class="pill-grid-2">
         <button class="choice-btn" data-sound="click"><span>Soft Click</span><span style="font-size:0.65rem;color:var(--text-muted);">Light tap tick</span></button>
         <button class="choice-btn" data-sound="bell"><span>Bell Chime</span><span style="font-size:0.65rem;color:var(--text-muted);">Warm soft bell</span></button>
         <button class="choice-btn" data-sound="drop"><span>Water Drop</span><span style="font-size:0.65rem;color:var(--text-muted);">Smooth droplet</span></button>
@@ -1196,14 +1279,30 @@
     </div>
   </div>
 
-  <!-- VIP Menu / Settings / Guide / Disclaimer Sheet -->
+  <!-- VIP Menu / Settings / About / Backup / Guide Sheet -->
   <div class="modal-overlay" id="menuModal">
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <div class="sheet-title">Menu &amp; Settings</div>
+        <div class="sheet-title">Menu &amp; About</div>
         <button class="close-btn" data-close="menuModal">&times;</button>
       </div>
+
+      <div class="menu-section-label">Smart Modes</div>
+      <button class="menu-row-btn" id="btnFatimiMode" type="button">
+        <span>Tasbeeh-e-Fatimi Auto<span class="menu-row-sub">Auto: 33 SubhanAllah → 33 Alhamdulillah → 34 Allahu Akbar</span></span>
+        <span class="badge-pill" id="fatimiBadge">OFF</span>
+      </button>
+
+      <button class="menu-row-btn" id="btnVolumeCount" type="button">
+        <span>Volume Button Count<span class="menu-row-sub">Count +1 with phone Volume Up / Down keys</span></span>
+        <span class="badge-pill" id="volBadge">OFF</span>
+      </button>
+
+      <button class="menu-row-btn" id="btnWakeLock" type="button">
+        <span>Keep Screen Awake<span class="menu-row-sub">Screen stays on while reciting zikr</span></span>
+        <span class="badge-pill" id="wakeBadge">OFF</span>
+      </button>
 
       <div class="menu-section-label">Theme</div>
       <div class="theme-swatches">
@@ -1220,10 +1319,28 @@
         <button class="choice-btn" data-goal="1000">1000</button>
       </div>
 
-      <button class="menu-row-btn" id="btnWakeLock" type="button">
-        <span>Keep Screen Awake</span>
-        <span class="badge-pill" id="wakeBadge">OFF</span>
-      </button>
+      <div class="menu-section-label">Backup &amp; Restore</div>
+      <div class="pill-grid-2">
+        <button class="choice-btn" id="btnBackup" type="button"><span>Copy Backup</span><span style="font-size:0.65rem;color:var(--text-muted);">Save all counts</span></button>
+        <button class="choice-btn" id="btnOpenRestore" type="button"><span>Restore Data</span><span style="font-size:0.65rem;color:var(--text-muted);">Paste backup code</span></button>
+      </div>
+
+      <div class="menu-section-label">About App &amp; Developer Info</div>
+      <div class="about-box">
+        <div class="about-title">Tasbeeh Counter • v1.0</div>
+        <div class="about-meta">
+          Designed &amp; Developed by <strong style="color:var(--gold-light);">Faraz Dev</strong><br />
+          100% Offline • © 2027 Faraz Dev. All Rights Reserved.
+        </div>
+        <div class="pill-grid-2">
+          <a class="contact-btn wa" href="https://whatsapp.com/channel/0029VbADT4yJJhzcIm7QTb0u" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+          <a class="contact-btn" href="mailto:farazkingtool@gmail.com">Support Email</a>
+        </div>
+        <div class="pill-grid-2">
+          <button class="choice-btn" id="btnCopyEmail" type="button">Copy Email</button>
+          <button class="choice-btn" id="btnCopyChannel" type="button">Copy Channel Link</button>
+        </div>
+      </div>
 
       <div class="menu-section-label">Zikr Etiquette (Adab) &amp; Disclaimer</div>
       <div class="info-card">
@@ -1234,8 +1351,23 @@
           <li>Ungliyon par tasbeeh ginna bhi afzal aur Sunnah tareeqa hai.</li>
         </ul>
         <p style="margin-top:4px;"><strong>Disclaimer:</strong> Ye app sirf ek offline digital counting tool hai. Kisi bhi shar'i masle, fazilat ya hukm ki tasdeeq ke liye qareebi mustanad alim-e-deen se ruju karein.</p>
-        <p style="color:var(--gold-light);font-weight:700;margin-top:2px;">Tasbeeh Counter v1.0 • Powered by Faraz Dev</p>
       </div>
+    </div>
+  </div>
+
+  <!-- Restore Backup Sheet -->
+  <div class="modal-overlay" id="restoreModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Restore Backup Data</div>
+        <button class="close-btn" data-close="restoreModal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>Paste Backup JSON Code</label>
+        <textarea class="form-input" id="restoreInput" rows="4" placeholder='{"activeId":...}'></textarea>
+      </div>
+      <button class="primary-btn" id="btnApplyRestore" type="button">Restore Counts</button>
     </div>
   </div>
 
@@ -1339,8 +1471,15 @@
   <script>
     (function () {
       const STORAGE_KEY = "farazdev_tasbeeh_vip_v2";
+      const SUPPORT_EMAIL = "farazkingtool@gmail.com";
+      const CHANNEL_URL = "https://whatsapp.com/channel/0029VbADT4yJJhzcIm7QTb0u";
       const CIRCUMFERENCE = 2 * Math.PI * 118;
       const MILESTONES = [33, 100, 500, 1000, 5000];
+      const FATIMI_SEQ = [
+        { id: "subhanallah", target: 33 },
+        { id: "alhamdulillah", target: 33 },
+        { id: "allahuakbar", target: 34 }
+      ];
       const SOUND_NAMES = {
         click: "Click",
         bell: "Bell",
@@ -1380,6 +1519,8 @@
         theme: "gold",
         dailyGoal: 500,
         keepAwake: false,
+        fatimiMode: false,
+        volumeCount: false,
         todayDate: todayStr(),
         todayCount: 0,
         lastActiveDate: "",
@@ -1419,6 +1560,14 @@
         } catch (e) {}
       }
 
+      function syncAndroidBridge() {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.setVolumeCount === "function") {
+            window.AndroidBridge.setVolumeCount(!!state.volumeCount);
+          }
+        } catch (e) {}
+      }
+
       function allZikrs() {
         return DEFAULT_ZIKRS.concat(state.customZikrs || []);
       }
@@ -1433,6 +1582,33 @@
           state.progress[id] = { total: 0, round: 0, cycle: 0, target: z.defaultTarget || 33 };
         }
         return state.progress[id];
+      }
+
+      function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+            return;
+          }
+        } catch (e) {}
+        fallbackCopy(text, successMsg);
+      }
+
+      function fallbackCopy(text, successMsg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast(successMsg);
+        } catch (e) {
+          showToast("Could not copy");
+        }
       }
 
       // Lightweight offline Web Audio API sound engine
@@ -1513,7 +1689,7 @@
         } catch (e) {}
       }
 
-      // Screen Wake Lock (safe in Android WebView)
+           // Screen Wake Lock
       async function syncWakeLock() {
         try {
           if (state.keepAwake && "wakeLock" in navigator) {
@@ -1546,7 +1722,7 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2100);
       }
 
       function rippleEffect(btn, e) {
@@ -1575,6 +1751,7 @@
         const p = getProgress(z.id);
 
         document.getElementById("zikrIndexLabel").textContent = "Zikr " + (idx + 1) + " / " + list.length;
+        document.getElementById("fatimiChip").classList.toggle("show", !!state.fatimiMode);
         document.getElementById("zikrArabic").textContent = z.arabic || z.name;
         document.getElementById("zikrTranslit").textContent = z.name;
         document.getElementById("zikrMeaning").textContent = z.meaning || "";
@@ -1627,14 +1804,22 @@
         wakeBadge.textContent = state.keepAwake ? "ON" : "OFF";
         wakeBadge.classList.toggle("on", !!state.keepAwake);
 
+        const fatimiBadge = document.getElementById("fatimiBadge");
+        fatimiBadge.textContent = state.fatimiMode ? "ON" : "OFF";
+        fatimiBadge.classList.toggle("on", !!state.fatimiMode);
+
+        const volBadge = document.getElementById("volBadge");
+        volBadge.textContent = state.volumeCount ? "ON" : "OFF";
+        volBadge.classList.toggle("on", !!state.volumeCount);
+
         document.querySelectorAll("[data-pick-theme]").forEach(sw => {
           sw.classList.toggle("active", sw.getAttribute("data-pick-theme") === state.theme);
         });
       }
 
-      // Main TAP Handler
+      // Main count action (shared by TAP & Volume Buttons)
       const tapBtn = document.getElementById("tapBtn");
-      tapBtn.addEventListener("click", (e) => {
+      function handleCountTap(e) {
         if (state.todayDate !== todayStr()) {
           state.todayDate = todayStr();
           state.todayCount = 0;
@@ -1660,7 +1845,28 @@
           tapBtn.classList.remove("celebrate");
           void tapBtn.offsetWidth;
           tapBtn.classList.add("celebrate");
-          showToast("Round " + p.cycle + " Complete! MashaAllah");
+
+          // Tasbeeh-e-Fatimi Auto Advance
+          if (state.fatimiMode) {
+            const seqIdx = FATIMI_SEQ.findIndex(item => item.id === state.activeId);
+            if (seqIdx >= 0 && seqIdx < FATIMI_SEQ.length - 1) {
+              const next = FATIMI_SEQ[seqIdx + 1];
+              state.activeId = next.id;
+              const nextP = getProgress(next.id);
+              nextP.target = next.target;
+              nextP.round = 0;
+              showToast("Next: " + getZikr(next.id).name + " (" + next.target + ")");
+            } else {
+              const first = FATIMI_SEQ[0];
+              state.activeId = first.id;
+              const firstP = getProgress(first.id);
+              firstP.target = first.target;
+              firstP.round = 0;
+              showToast("Tasbeeh-e-Fatimi Complete! MashaAllah");
+            }
+          } else {
+            showToast("Round " + p.cycle + " Complete! MashaAllah");
+          }
         } else if (MILESTONES.includes(p.total)) {
           vibrate([35, 35, 50]);
           playSound(true);
@@ -1672,7 +1878,13 @@
 
         saveState();
         render();
-      });
+      }
+
+      tapBtn.addEventListener("click", handleCountTap);
+      window.tasbeehVolumeTap = function () {
+        if (!state.volumeCount) return;
+        handleCountTap(null);
+      };
 
       // Targets
       document.querySelectorAll(".target-btn").forEach(btn => {
@@ -1742,13 +1954,79 @@
         });
       });
 
-      // Keep Screen Awake Toggle
+      // Smart Mode Toggles
+      document.getElementById("btnFatimiMode").addEventListener("click", () => {
+        state.fatimiMode = !state.fatimiMode;
+        if (state.fatimiMode) {
+          state.activeId = FATIMI_SEQ[0].id;
+          const p = getProgress(state.activeId);
+          p.target = 33;
+          p.round = 0;
+          showToast("Tasbeeh-e-Fatimi Auto ON");
+        } else {
+          showToast("Tasbeeh-e-Fatimi Auto OFF");
+        }
+        saveState();
+        render();
+      });
+
+      document.getElementById("btnVolumeCount").addEventListener("click", () => {
+        state.volumeCount = !state.volumeCount;
+        saveState();
+        syncAndroidBridge();
+        render();
+        showToast(state.volumeCount ? "Volume Count ON" : "Volume Count OFF");
+      });
+
       document.getElementById("btnWakeLock").addEventListener("click", () => {
         state.keepAwake = !state.keepAwake;
         saveState();
         render();
         syncWakeLock();
         showToast(state.keepAwake ? "Screen Awake ON" : "Screen Awake OFF");
+      });
+
+      // Backup & Restore
+      document.getElementById("btnBackup").addEventListener("click", () => {
+        copyText(JSON.stringify(state), "Backup copied! Save it safely.");
+      });
+
+      document.getElementById("btnOpenRestore").addEventListener("click", () => {
+        closeModal("menuModal");
+        openModal("restoreModal");
+      });
+
+      document.getElementById("btnApplyRestore").addEventListener("click", () => {
+        const raw = document.getElementById("restoreInput").value.trim();
+        if (!raw) {
+          showToast("Paste backup code first");
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object" || !parsed.progress) {
+            showToast("Invalid backup data");
+            return;
+          }
+          state = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+          saveState();
+          syncAndroidBridge();
+          render();
+          document.getElementById("restoreInput").value = "";
+          closeModal("restoreModal");
+          showToast("Counts restored!");
+        } catch (e) {
+          showToast("Invalid backup JSON");
+        }
+      });
+
+      // Copy Contact Buttons
+      document.getElementById("btnCopyEmail").addEventListener("click", () => {
+        copyText(SUPPORT_EMAIL, "Email copied!");
+      });
+
+      document.getElementById("btnCopyChannel").addEventListener("click", () => {
+        copyText(CHANNEL_URL, "Channel link copied!");
       });
 
       // Menu
@@ -1962,6 +2240,7 @@
       }
 
       if (state.keepAwake) syncWakeLock();
+      syncAndroidBridge();
       render();
     })();
   </script>
