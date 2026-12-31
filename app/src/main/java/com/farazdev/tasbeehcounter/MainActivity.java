@@ -27,7 +27,7 @@ import com.google.android.gms.ads.MobileAds;
 
 public class MainActivity extends Activity {
 
-    private static final String TEST_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111";
+        private static final String TEST_BANNER_AD_UNIT_ID = "ca-app-pub-5007443391629716/9978644243";
 
     private WebView webView;
     private AdView adView;
