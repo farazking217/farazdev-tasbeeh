@@ -17,6 +17,7 @@ import android.widget.LinearLayout;
 
 import com.startapp.sdk.ads.banner.Banner;
 import com.startapp.sdk.ads.banner.BannerListener;
+import com.startapp.sdk.adsbase.StartAppAd;
 import com.startapp.sdk.adsbase.StartAppSDK;
 
 public class MainActivity extends Activity {
@@ -32,8 +33,13 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Sirf Banner chalane ke liye Return (full-screen) ads OFF
+        // Sirf Banner chalane ke liye Return + Splash (full-screen) ads OFF
         StartAppSDK.init(this, STARTIO_APP_ID, false);
+        StartAppAd.disableSplash();
+
+        // Sirf test karne ke liye neeche wali line se // hata dena.
+        // Release APK (Uptodown / GitHub Release) se pehle // wapas laga dena!
+        // StartAppSDK.setTestAdsEnabled(true);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -79,23 +85,20 @@ public class MainActivity extends Activity {
 
         webView.loadUrl("file:///android_asset/index.html");
 
+        // Banner container: WRAP_CONTENT taake Start.io banner ko poori width/height mile
         adContainer = new LinearLayout(this);
         adContainer.setOrientation(LinearLayout.VERTICAL);
         adContainer.setGravity(Gravity.CENTER);
         adContainer.setBackgroundColor(Color.parseColor("#050706"));
         adContainer.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                0
+                ViewGroup.LayoutParams.WRAP_CONTENT
         ));
 
         startAppBanner = new Banner(this, new BannerListener() {
             @Override
             public void onReceiveAd(View view) {
                 runOnUiThread(() -> {
-                    adContainer.setLayoutParams(new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT
-                    ));
                     if (startAppBanner != null) {
                         startAppBanner.showBanner();
                     }
@@ -103,12 +106,7 @@ public class MainActivity extends Activity {
             }
 
             @Override
-            public void onFailedToReceiveAd(View view) {
-                runOnUiThread(() -> adContainer.setLayoutParams(new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        0
-                )));
-            }
+            public void onFailedToReceiveAd(View view) {}
 
             @Override
             public void onImpression(View view) {}
@@ -117,11 +115,18 @@ public class MainActivity extends Activity {
             public void onClick(View view) {}
         });
 
+        startAppBanner.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        ));
         adContainer.addView(startAppBanner);
 
         root.addView(webView);
         root.addView(adContainer);
         setContentView(root);
+
+        // Explicitly load 320x50 banner
+        startAppBanner.loadAd(320, 50);
     }
 
     public class AndroidBridge {
